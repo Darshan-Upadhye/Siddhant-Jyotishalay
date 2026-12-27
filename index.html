@@ -99,6 +99,13 @@ progress{width:100%;height:10px;accent-color:var(--m)}
 .chips button{padding:8px 13px;border:1.5px solid var(--g);border-radius:20px;background:#fffdf5;color:var(--m);font:inherit;font-size:15px;font-weight:700}
 .chips button:active{background:#f6e3ad}
 .ti.s{margin-left:14px}
+.sgl{position:absolute;left:0;right:0;top:100%;z-index:4;max-height:240px;overflow:auto;margin-top:4px;background:#fff;border:1.5px solid var(--g);border-radius:12px;box-shadow:0 8px 18px #0003}
+.sgl button{display:flex;justify-content:space-between;gap:10px;width:100%;padding:11px 14px;border:0;border-bottom:1px solid #f1e6c2;background:none;font:inherit;font-size:17px;text-align:left;color:inherit}
+.sgl button small{flex:none;color:var(--mut);font-weight:500}
+.sgl button:active{background:#f6e3ad}
+.amt{position:relative;flex:1;min-width:0}
+.amt span{position:absolute;left:14px;top:50%;transform:translateY(-50%);font-size:20px;font-weight:800;color:var(--m)}
+.amt input{padding-left:36px}
 </style></head><body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
 <symbol id="i-pen" viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16v4zM13.5 6.5l4 4"/></symbol>
@@ -161,19 +168,20 @@ progress{width:100%;height:10px;accent-color:var(--m)}
   <button class="b1" id="chd" type="button" style="width:100%;margin-top:10px">शीर्षक जोडा</button></div>
  <div class="q"><h3>३. त्याखाली सामान जोडा</h3>
   <div id="cgw" hidden style="margin-bottom:8px"><p class="nt" style="margin:0 0 4px">कोणत्या शीर्षकाखाली जोडायचे?</p><select id="cg"></select></div>
-  <input type="text" id="cn" placeholder="सामानाचे नाव (उदा. तांदूळ)">
+  <div style="position:relative"><input type="text" id="cn" autocomplete="off" placeholder="सामानाचे नाव लिहा किंवा निवडा"><div class="sgl" id="sgl" hidden></div></div>
   <div class="row" style="margin-top:8px"><input type="text" id="cq" placeholder="प्रमाण (उदा. 2, अर्धा)"><select id="cu" aria-label="एकक"><option>नग</option><option>किलो</option><option>ग्रॅम</option><option>लिटर</option><option>मिली</option><option>डझन</option><option>मीटर</option><option>पाकीट</option><option>पावशेर</option><option>माप</option><option value="">एकक नको</option></select></div>
   <button class="b1" id="ca" type="button" style="width:100%;margin-top:10px">यादीत जोडा</button></div>
  <div id="cl"></div>
+ <div class="q"><h3>४. पंडित दक्षिणा</h3><div class="amt"><span>₹</span><input type="number" id="dk" min="0" step="any" inputmode="decimal" placeholder="रक्कम"></div></div>
 </section>
 <section id="bill" hidden>
  <h2>बिल बुक</h2>
  <div class="q"><h3>ग्राहकाचे नाव</h3><input type="text" id="bn" placeholder="ऐच्छिक"></div>
  <div class="q"><h3>दिनांक</h3><input type="date" id="bd"></div>
  <div class="q"><h3>वस्तू व रक्कम जोडा</h3><input type="text" id="bi" placeholder="वस्तूचे नाव">
-  <div class="row" style="margin-top:8px;align-items:center"><input type="number" id="ba" min="0" step="any" inputmode="decimal" placeholder="रक्कम (रु.)"><button class="b1" id="bad" type="button" style="flex:none;padding:12px 22px">जोडा</button></div></div>
+  <div class="row" style="margin-top:8px;align-items:center"><div class="amt"><span>₹</span><input type="number" id="ba" min="0" step="any" inputmode="decimal" placeholder="रक्कम"></div><button class="b1" id="bad" type="button" style="flex:none;padding:12px 22px">जोडा</button></div></div>
  <div id="bll"></div>
- <div class="q" id="bpay" hidden><h3>रक्कम दिले</h3><input type="number" id="bp" min="0" step="any" inputmode="decimal" placeholder="दिलेली रक्कम (रु.)"><p id="brem" style="margin:10px 0 0;font-size:19px;color:var(--m);font-weight:800"></p></div>
+ <div class="q" id="bpay" hidden><h3>रक्कम दिले</h3><div class="amt"><span>₹</span><input type="number" id="bp" min="0" step="any" inputmode="decimal" placeholder="दिलेली रक्कम"></div><p id="brem" style="margin:10px 0 0;font-size:19px;color:var(--m);font-weight:800"></p></div>
 </section>
 <div class="pv" id="out">
  <h3>थर्मल प्रिंट पूर्वदृश्य</h3><canvas id="cv" width="384" height="300"></canvas>
@@ -228,12 +236,13 @@ function wrap(s,W2=CW){const o=[];for(const p of s.split('\n')){if(!p.trim()){o.
 function blocks(){const z=+$('#sz').value;
  if(cur=='blank')return[{s:$('#tx').value,z}];
  if(cur=='puja'){const fz=z-6,b=[{s:$('#ct').value.trim()||'सामान यादी',z:z+6,b:1,a:'c',n:1},{dvd:1}];
-  G.forEach(g=>{if(g.h)b.push({bar:g.h,z:fz-2});g.items.forEach(e=>b.push({li:{n:e.n,q:[e.q,e.u].filter(Boolean).join(' ')},z:fz}))});return b}
+  G.forEach(g=>{if(g.h)b.push({bar:g.h,z:fz-2});g.items.forEach(e=>b.push({li:{n:e.n,q:qs(e)},z:fz}))});
+  const dk=parseFloat($('#dk').value);if(isFinite(dk)&&dk>0)b.push({g:10},{t:[{c:[{s:'पंडित दक्षिणा',a:'c',z:fz,i:0}]},{c:[{s:'₹ '+fm(dk)+'/-',a:'c',z:z+4,i:0}]}],c:[1]});return b}
  if(cur=='bill'){const hc=(s,a)=>({s,a,z:z-10,i:0}),nm=$('#bn').value.trim(),bd=$('#bd').value,tot=BL.reduce((a,r)=>a+r.a,0),pd=parseFloat($('#bp').value),b=[{t:[{inv:1,c:[{s:'बिल',a:'c',z:z-2,i:0}]}],c:[1]}];
   if(nm)b.push({g:6},{s:'ग्राहक: '+nm,z:20,b:1,n:1});
   if(bd)b.push({g:4},{s:fd(bd).split(', ')[1],z:20,a:'r',b:1,n:1});
-  if(BL.length){b.push({g:10},{t:[{th:1,c:[hc('क्र.','c'),hc('वस्तू'),hc('रक्कम (रु.)','r')]},...BL.map((r,i)=>({c:[{s:dv(i+1),a:'c',i:0},{s:r.n,i:0},{s:fm(r.a),a:'r',i:0}]})),{inv:1,c:[{s:'',i:0},{s:'एकूण',i:0},{s:fm(tot),a:'r',i:0,z:z-8}]}],c:[.15,.39,.46],z:z-6});
-   if(isFinite(pd)&&pd>0){const rm=tot-pd;b.push({g:8},{t:[{c:[{s:'रक्कम दिले',i:0},{s:fm(pd),a:'r',i:0}]},{c:[{s:rm<0?'परत द्यायची रक्कम':'उरलेली रक्कम',i:0},{s:fm(Math.abs(rm)),a:'r',i:0,z:z-4}]}],c:[.54,.46],z:z-6})}}
+  if(BL.length){b.push({g:10},{t:[{th:1,c:[hc('क्र.','c'),hc('वस्तू'),hc('रक्कम (₹)','r')]},...BL.map((r,i)=>({c:[{s:dv(i+1),a:'c',i:0},{s:r.n,i:0},{s:'₹ '+fm(r.a),a:'r',i:0}]})),{inv:1,c:[{s:'',i:0},{s:'एकूण',i:0},{s:'₹ '+fm(tot),a:'r',i:0,z:z-8}]}],c:[.14,.38,.48],z:z-6});
+   if(isFinite(pd)&&pd>0){const rm=tot-pd;b.push({g:8},{t:[{c:[{s:'रक्कम दिले',i:0},{s:'₹ '+fm(pd),a:'r',i:0}]},{c:[{s:rm<0?'परत द्यायची रक्कम':'उरलेली रक्कम',i:0},{s:'₹ '+fm(Math.abs(rm)),a:'r',i:0,z:z-4}]}],c:[.54,.46],z:z-6})}}
   return b}
  if(cur=='gun'){const it=$('#it').checked,hc=(s,a)=>({s,a,z:z-10,i:0}),v=id=>$('#'+id).value.trim(),b=[{t:[{inv:1,c:[{s:'गुण मिलन',a:'c',z:z-2,i:0}]}],c:[1]}],
   fl=document.querySelector('[name=fl]:checked'),ds=$$('#gun [data-d]:checked').map(e=>e.dataset.d),sc=v('gs'),nm=[['वराचे नाव',v('gv')],['वधूचे नाव',v('gw')]].filter(r=>r[1]),R=[];
@@ -257,7 +266,7 @@ function head(x){x.fillStyle=x.strokeStyle='#000';x.textAlign='center';x.textBas
  fit(x,'मुहूर्त, जन्मकुंडली, राशीरत्ने, सिद्धयंत्रे मिळतील.',108,18,334,700);fit(x,'वास्तुशास्त्र मार्गदर्शन, सर्व विधी, विधान केले जातील.',130,18,334,700);
  fit(x,'विधानाचार्य पं.श्री.अक्षय भूपाल उपाध्ये',160,26,334);fit(x,'मो. +९१ ८२०८९०८८८९',192,30,334);
  x.lineWidth=2;x.beginPath();x.roundRect(30,214,112,28,6);x.stroke();x.font='800 17px Mukta,sans-serif';x.fillText('WhatsApp',86,229);x.textAlign='left';let zz=28;do{x.font=fnt(zz--,0)}while(x.measureText('+९१ ९०९६६९६३९३').width>200&&zz>12);x.fillText('+९१ ९०९६६९६३९३',152,229);x.textAlign='center';div(x,258)}
-const has=()=>cur=='blank'?!!$('#tx').value.trim():cur=='gun'?$$('#gun input').some(e=>e.checked||(e.type!='checkbox'&&e.type!='radio'&&e.value.trim())):cur=='muh'?!!document.querySelector('[name=k]:checked'):cur=='puja'?G.some(g=>g.h||g.items.length>0):cur=='bill'?BL.length>0:false,chk=()=>$$('#pr,#sv,#sh').forEach(b=>b.disabled=!has());
+const has=()=>cur=='blank'?!!$('#tx').value.trim():cur=='gun'?$$('#gun input').some(e=>e.checked||(e.type!='checkbox'&&e.type!='radio'&&e.value.trim())):cur=='muh'?!!document.querySelector('[name=k]:checked'):cur=='puja'?G.some(g=>g.h||g.items.length>0)||parseFloat($('#dk').value)>0:cur=='bill'?BL.length>0:false,chk=()=>$$('#pr,#sv,#sh').forEach(b=>b.disabled=!has());
 async function draw(cv=$('#cv'),sc=1){chk();await ready;const x=cv.getContext('2d'),L=[];
  const bo=$('#bo').checked,it=$('#it').checked,bl=blocks();bl.push({g:14});if(cur!='puja'&&cur!='bill')bl.push({s:'शुभम् भवतु',z:36,b:1,a:'c'});
  for(const b of bl){if(b.i){L.push({i:b.i,h:b.i.height+12});continue}if(b.g){L.push({h:b.g});continue}
@@ -330,7 +339,7 @@ $('#fa').innerHTML=['सामान्य','मध्यम','उत्तम',
 $('#gd').innerHTML=['नृदूर दोष','ग्रहमैत्री दोष','जन्मनक्षत्र दोष','मनुष्य राक्षस दोष','एक चरण दोष','कूट दोष','योनिमैत्री दोष','एकनाडी दोष'].map(o=>`<label class="op"><input type="checkbox" data-d="${o}"><span>${o}</span></label>`).join('');
 $('#gs').oninput=e=>{const v=e.target.value;if(v!==''){e.target.value=Math.max(0,Math.min(36,Math.floor(+v)))}};
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])),X='<svg class="ic"><use href="#i-x"/></svg>',fm=n=>Number.isInteger(n)?n.toLocaleString('en-IN'):n.toLocaleString('en-IN',{minimumFractionDigits:2,maximumFractionDigits:2});
-const HD=['पंचामृत अभिषेक साठी','फळे','जवारक सामान','नवीन भांडी सामान','सामान','इतर','होम हवन','फोटो पूजन'],qs=e=>[e.q,e.u].filter(Boolean).join(' ');
+const HD=['पंचामृत अभिषेक साठी','फळे','जवारक सामान','नवीन भांडी सामान','होम हवन','फोटो पूजन','इतर'],qs=e=>e.q?[e.q,e.u].filter(Boolean).join(' '):'';
 $('#cc').innerHTML=HD.map(h=>`<button type="button" data-t="${h}">${h}</button>`).join('');
 function rCL(){SG=Math.min(SG,G.length-1);
  $('#cl').innerHTML=G.map((g,gi)=>(g.h?`<div class="ti h"><span>${esc(g.h)}</span><button class="rm" data-g="${gi}" type="button" aria-label="शीर्षक काढा">${X}</button></div>`:'')+g.items.map((e,i)=>`<div class="ti${g.h?' s':''}"><span>${esc(e.n)} <b>${esc(qs(e))}</b></span><button class="rm" data-g="${gi}" data-i="${i}" type="button" aria-label="काढा">${X}</button></div>`).join('')).join('');
@@ -342,9 +351,22 @@ $('#cg').onchange=e=>SG=+e.target.value;
 $('#cs').onkeydown=e=>{if(e.key=='Enter'){e.preventDefault();addH()}};
 ['cn','cq'].forEach(i=>$('#'+i).onkeydown=e=>{if(e.key=='Enter'){e.preventDefault();addC()}});
 $('#cl').onclick=e=>{const b=e.target.closest('.rm');if(!b)return;const gi=+b.dataset.g;if(b.dataset.i!==undefined)G[gi].items.splice(+b.dataset.i,1);else if(gi>0){G[gi-1].items.push(...G[gi].items);G.splice(gi,1);if(SG>=gi)SG=Math.max(0,SG-1)}rCL();upd()};
+const SUG={'पंचामृत अभिषेक साठी':['साखर|सव्वा|किलो','ह.डाळ|सव्वा|किलो','गूळ|सव्वा|किलो','दूध|सव्वा|किलो','दही|अर्धा|किलो','तूप|अर्धा|माप','तांदूळ|दोन|किलो','नारळ|15|नग','बदाम|50|ग्रॅम','खारीक|50|ग्रॅम','सुपारी|50|ग्रॅम','बेदाणे|25|ग्रॅम','लवंग|25|ग्रॅम','खोबरे वाटी|तीन|नग','लाल सुती कापड|अडीच|मीटर'],
+'फळे':['कोणतेही बाकीचे फळे|2|डझन','केळी|1|डझन','सफरचंद','डाळिंब','संत्री','मोसंबी','द्राक्षे','पेरू','चिकू','पपई','अननस'],
+'जवारक सामान':['मिरे, तीळ, लवंग, वेलदोडे, सुंट, जायफळ, शेंदिलोन, काजू, बदाम|प्रत्येकी 25|ग्रॅम','मिरे|प्रत्येकी 25|ग्रॅम','तीळ|प्रत्येकी 25|ग्रॅम','लवंग|प्रत्येकी 25|ग्रॅम','वेलदोडे|प्रत्येकी 25|ग्रॅम','सुंठ|प्रत्येकी 25|ग्रॅम','जायफळ|प्रत्येकी 25|ग्रॅम','शेंदिलोन|प्रत्येकी 25|ग्रॅम','काजू|प्रत्येकी 25|ग्रॅम','बदाम|प्रत्येकी 25|ग्रॅम'],
+'नवीन भांडी सामान':['तांब्याचे तांबे|1|','पातेले|1|','संध्यापात्र|1|','चरू नैवेद्य','सप्तधान्य|प्रत्येकी 100|ग्रॅम','ताम्हण|1|','पळी-पंचपात्र|1|','समई|1|','निरांजन|1|','घंटा|1|'],
+'होम हवन':['समिधा','गोवऱ्या','तूप','हवन सामग्री','तीळ','जव','तांदूळ','गूळ','कापूर','काडेपेटी','दर्भ','आंब्याची पाने','नारळ','सुपारी','विड्याची पाने','हवन कुंड','पूर्णाहुती साहित्य','हळद-कुंकू'],
+'फोटो पूजन':['कळस|1|','पँट शर्ट','टॉवेल टोपी / साडी','हार|1|','फुले|पावशेर|','खा.पाने','नैवेद्य|3 ठिकाणी|','हळद-कुंकू','अगरबत्ती','कापूर','गंध','निरांजन'],
+'इतर':['हळद','कुंकू','गुलाल','अक्षता','अगरबत्ती','कापूर','सुपारी','विड्याची पाने','जानवे','वस्त्र','फुले','हार','दूर्वा','तुळस','बेलपत्र','पंचामृत']};
+function showS(){const L=(SUG[G[SG].h||'इतर']||[]).map(s=>s.split('|')),v=$('#cn').value.trim(),f=L.filter(x=>x[0].includes(v));
+ $('#sgl').innerHTML=f.map(x=>`<button type="button" data-n="${esc(x[0])}" data-q="${esc(x[1]||'')}" data-u="${esc(x[2]||'')}">${esc(x[0])}<small>${esc([x[1],x[2]].filter(Boolean).join(' '))}</small></button>`).join('');$('#sgl').hidden=!f.length}
+$('#cn').addEventListener('focus',showS);$('#cn').addEventListener('input',showS);
+$('#cn').addEventListener('blur',()=>setTimeout(()=>{if(document.activeElement!==$('#cn'))$('#sgl').hidden=true},200));
+$('#sgl').onmousedown=e=>e.preventDefault();
+$('#sgl').onclick=e=>{const b=e.target.closest('button');if(!b)return;$('#cn').value=b.dataset.n;if(b.dataset.q){$('#cq').value=b.dataset.q;$('#cu').value=b.dataset.u}$('#sgl').hidden=true;$('#cq').focus()};
 rCL();
 $('#bd').value=new Date(Date.now()-new Date().getTimezoneOffset()*6e4).toISOString().slice(0,10);
-function rBL(){const tot=BL.reduce((a,r)=>a+r.a,0),pd=parseFloat($('#bp').value),r=tot-(isFinite(pd)?pd:0);$('#bll').innerHTML=BL.map((r,i)=>`<div class="ti"><span>${esc(r.n)} <b>रु. ${fm(r.a)}</b></span><button class="rm" data-i="${i}" type="button" aria-label="काढा">${X}</button></div>`).join('')+(BL.length?`<div class="ti tot"><span>एकूण <b>रु. ${fm(tot)}</b></span></div>`:'');$('#bpay').hidden=!BL.length;$('#brem').textContent=(r<0?'परत द्यायची रक्कम: रु. ':'उरलेली रक्कम: रु. ')+fm(Math.abs(r))}
+function rBL(){const tot=BL.reduce((a,r)=>a+r.a,0),pd=parseFloat($('#bp').value),r=tot-(isFinite(pd)?pd:0);$('#bll').innerHTML=BL.map((r,i)=>`<div class="ti"><span>${esc(r.n)} <b>₹ ${fm(r.a)}</b></span><button class="rm" data-i="${i}" type="button" aria-label="काढा">${X}</button></div>`).join('')+(BL.length?`<div class="ti tot"><span>एकूण <b>₹ ${fm(tot)}</b></span></div>`:'');$('#bpay').hidden=!BL.length;$('#brem').textContent=(r<0?'परत द्यायची रक्कम: ₹ ':'उरलेली रक्कम: ₹ ')+fm(Math.abs(r))}
 $('#bp').addEventListener('input',rBL);
 function addB(){const n=$('#bi').value.trim(),a=parseFloat($('#ba').value);if(!n||!isFinite(a)||a<0)return;BL.push({n,a});$('#bi').value='';$('#ba').value='';$('#bi').focus();rBL();upd()}
 $('#bad').onclick=addB;['bi','ba'].forEach(i=>$('#'+i).onkeydown=e=>{if(e.key=='Enter'){e.preventDefault();addB()}});
