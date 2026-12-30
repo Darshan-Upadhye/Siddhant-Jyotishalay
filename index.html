@@ -116,6 +116,14 @@ details summary.sm{padding:8px 0;background:none;color:var(--b);font-size:15px}
 .c8{--k:#4D7C0F}
 .score{margin:6px 0 4px;text-align:center;font-size:38px;font-weight:800;color:var(--m)}
 .dch{display:inline-block;margin:6px 6px 0 0;padding:6px 12px;border-radius:16px;background:#fbe3e3;color:var(--m);font-weight:800;font-size:15px}
+dialog{width:min(94vw,480px);max-height:82vh;padding:14px;border:1.5px solid var(--g);border-radius:18px;background:var(--c);color:inherit;overflow:auto}
+dialog::backdrop{background:#0007}
+dialog#dr{margin:0;height:100%;max-height:100%;width:min(78vw,300px);border-radius:0 18px 18px 0}
+#dr button{display:flex;gap:10px;width:100%;margin-top:8px;padding:12px;border:1.5px solid var(--ln);border-radius:12px;background:#fff;color:var(--m);font:inherit}
+button.lg{padding:0;font:inherit;font-size:24px}
+.mv{margin:12px 0 8px;padding:10px;border-radius:12px;text-align:center;font-size:22px;font-weight:800}.mv.y{background:#fbe3e3;color:#b42318}.mv.n{background:#e3f5e9;color:#1f7a44}
+.mt{padding:9px;border:1.5px solid var(--ln);border-radius:12px;background:#fff;color:#1f7a44;font:inherit;font-weight:800}.mt.y{color:#b42318}.mt.on{background:#ffe3b0}
+#bk{position:fixed;left:50%;bottom:100px;transform:translateX(-50%);z-index:9;padding:9px 16px;border-radius:20px;background:#2b1b1b;color:#fff;font-size:15px;white-space:nowrap}
 </style></head><body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
 <symbol id="i-pen" viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16v4zM13.5 6.5l4 4"/></symbol>
@@ -136,7 +144,7 @@ details summary.sm{padding:8px 0;background:none;color:var(--b);font-size:15px}
 <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
 <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
 </defs></svg>
-<header class="bar"><span class="lg"><svg class="ic"><use href="#i-kundli"/></svg></span><div class="tt"><small>सिद्धांत ज्योतिषालय</small><h1 id="ttl">मुख्य पृष्ठ</h1></div><button class="chip" id="bt"><i></i><span id="bts">जोडलेले नाही</span></button></header>
+<header class="bar"><button class="lg" id="mb" type="button" aria-label="मेनू">☰</button><div class="tt"><small>सिद्धांत ज्योतिषालय</small><h1 id="ttl">मुख्य पृष्ठ</h1></div><button class="chip" id="bt"><i></i><span id="bts">जोडलेले नाही</span></button></header>
 <main>
 <section id="home">
  <div class="hero"><img id="ban" alt="सिद्धांत ज्योतिषालय"></div>
@@ -150,11 +158,11 @@ details summary.sm{padding:8px 0;background:none;color:var(--b);font-size:15px}
  <button class="card c1" data-go="blank"><i><svg class="ic"><use href="#i-pen"/></svg></i><span><b>कोरी वही</b><small>काहीही लिहा, थर्मल पर्ची पाहा</small></span><svg class="ic"><use href="#i-chev"/></svg></button>
  <button class="card c2" data-go="muh"><i><svg class="ic"><use href="#i-clock"/></svg></i><span><b>मुहूर्त</b><small>प्रश्न निवडा, मुहूर्त पर्ची छापा</small></span><svg class="ic"><use href="#i-chev"/></svg></button>
  <button class="card c3" data-go="gun"><i><svg class="ic"><use href="#i-ring"/></svg></i><span><b>गुण मिलन</b><small>वर-वधू गुण, फल व दोष पर्ची छापा</small></span><svg class="ic"><use href="#i-chev"/></svg></button>
- <button class="card c4" data-go="puja"><i><svg class="ic"><use href="#i-list"/></svg></i><span><b>पूजा सामान यादी</b><small>तयार यादी किंवा स्वतःची यादी छापा</small></span><svg class="ic"><use href="#i-chev"/></svg></button>
- <button class="card c5" data-go="bill"><i><svg class="ic"><use href="#i-bill"/></svg></i><span><b>बिल बुक</b><small>वस्तू व रक्कम, आपोआप एकूण बिल</small></span><svg class="ic"><use href="#i-chev"/></svg></button>
  <button class="card c6" data-go="panch"><i><svg class="ic"><use href="#i-cal"/></svg></i><span><b>पंचांग</b><small>तिथी, नक्षत्र, योग, करण, राहुकाळ</small></span><svg class="ic"><use href="#i-chev"/></svg></button>
  <button class="card c7" data-go="kund"><i><svg class="ic"><use href="#i-kundli"/></svg></i><span><b>जन्मकुंडली</b><small>जन्मवेळेवरून कुंडली, साठवा व छापा</small></span><svg class="ic"><use href="#i-chev"/></svg></button>
  <button class="card c8" data-go="auto"><i><svg class="ic"><use href="#i-spark"/></svg></i><span><b>ऑटोमॅटिक गुण मिलन</b><small>साठवलेल्या कुंडल्यांवरून ३६ गुण व दोष</small></span><svg class="ic"><use href="#i-chev"/></svg></button>
+ <button class="card c4" data-go="puja"><i><svg class="ic"><use href="#i-list"/></svg></i><span><b>पूजा सामान यादी</b><small>तयार यादी किंवा स्वतःची यादी छापा</small></span><svg class="ic"><use href="#i-chev"/></svg></button>
+ <button class="card c5" data-go="bill"><i><svg class="ic"><use href="#i-bill"/></svg></i><span><b>बिल बुक</b><small>वस्तू व रक्कम, आपोआप एकूण बिल</small></span><svg class="ic"><use href="#i-chev"/></svg></button>
 </section>
 <section id="blank" hidden>
  <h2>कोरी वही</h2>
@@ -215,10 +223,11 @@ details summary.sm{padding:8px 0;background:none;color:var(--b);font-size:15px}
   <p class="nt" style="margin:10px 0 4px">प्रमाणवेळेचा फरक (UTC पासून तासांत; भारत = 5.5)</p><input type="number" step="any" id="ktz" value="5.5"></details></div>
  <button class="b1" id="kgo" type="button" style="width:100%">कुंडली काढा</button>
  <p id="kmsg" class="nt" style="margin:8px 0 0;color:var(--m);font-weight:700"></p>
- <div class="q" id="kr" hidden style="margin-top:12px"><canvas id="kcv" class="kc" width="640" height="640"></canvas><div id="kinfo"></div><button class="b1" id="ksave" type="button" style="width:100%;margin-top:12px">सेव्ह करा</button></div>
- <div class="q"><h3>साठवलेल्या कुंडल्या</h3><div id="ksv"></div>
+ <div class="q" id="kr" hidden style="margin-top:12px"><canvas id="kcv" class="kc" width="640" height="640"></canvas><div id="mng"></div><div id="kinfo"></div><div class="row" style="margin-top:12px"><label class="lc"><input type="radio" name="kg" value="v"><span>वर</span></label><label class="lc"><input type="radio" name="kg" value="w"><span>वधू</span></label></div><button class="b1" id="ksave" type="button" style="width:100%;margin-top:12px">सेव्ह करा</button></div>
+  <button class="b2" id="kop" type="button" style="width:100%;margin-top:12px">साठवलेल्या कुंडल्या</button>
+ <dialog id="kdl"><h3>साठवलेल्या कुंडल्या</h3><div id="ksv"></div>
   <div class="row" style="margin-top:10px"><button class="b2" id="kbk" type="button">बॅकअप उतरवा</button><label class="b2" style="cursor:pointer">बॅकअप परत आणा<input type="file" id="krs" accept=".json,application/json" hidden></label></div>
-  <p class="nt" style="margin:8px 0 0">कुंडल्या फक्त या फोनमधील ब्राउझरमध्ये साठवल्या जातात. ब्राउझरचा डेटा पुसला किंवा फोन बदलला तर जाऊ शकतात, म्हणून अधूनमधून बॅकअप उतरवा.</p></div>
+  <p class="nt" style="margin:8px 0 0">कुंडल्या फक्त या फोनमधील ब्राउझरमध्ये साठवल्या जातात. ब्राउझरचा डेटा पुसला किंवा फोन बदलला तर जाऊ शकतात, म्हणून अधूनमधून बॅकअप उतरवा.</p><button class="b1" type="button" style="width:100%;margin-top:10px" onclick="this.closest('dialog').close()">बंद करा</button></dialog>
 </section>
 <section id="auto" hidden>
  <h2>ऑटोमॅटिक गुण मिलन</h2>
@@ -236,10 +245,12 @@ details summary.sm{padding:8px 0;background:none;color:var(--b);font-size:15px}
  <select id="en" aria-label="गडदपणा"><option value="6000">हलका</option><option value="12000" selected>मध्यम</option><option value="20480">गडद</option></select></div>
  <div class="set"><label class="lc" style="flex:1"><input type="checkbox" id="bo" checked><span>ठळक</span></label><label class="lc" style="flex:1"><input type="checkbox" id="it" checked><span>तिरकस</span></label></div>
  <button class="go" id="pr"><svg class="ic"><use href="#i-print"/></svg>प्रिंट करा</button>
- <div class="row" style="margin-top:10px"><button class="b2" id="sv"><svg class="ic"><use href="#i-save"/></svg>इमेज सेव्ह</button><button class="b2" id="sh"><svg class="ic"><use href="#i-share"/></svg>शेअर करा</button></div><p class="nt">इमेज उच्च दर्जाची (३ पट रिझोल्यूशन) PNG म्हणून मिळते.</p><div id="st"></div><progress id="pg" value="0" max="1" hidden></progress>
+ <p class="nt" style="margin:10px 0 4px">सेव्ह / शेअर पर्ची (प्रिंट नेहमी ब्लॅक अँड व्हाईट)</p><div class="row"><label class="lc"><input type="radio" name="pc" value="1" checked><span>रंगीत</span></label><label class="lc"><input type="radio" name="pc" value="0"><span style="font-size:16px">ब्लॅक अँड व्हाईट</span></label></div><div class="row" style="margin-top:10px"><button class="b2" id="sv"><svg class="ic"><use href="#i-save"/></svg>इमेज सेव्ह</button><button class="b2" id="sh"><svg class="ic"><use href="#i-share"/></svg>शेअर करा</button></div><p class="nt">इमेज उच्च दर्जाची (३ पट रिझोल्यूशन) PNG म्हणून मिळते.</p><div id="st"></div><progress id="pg" value="0" max="1" hidden></progress>
 </div>
 </main>
-<nav class="nav"><div><button data-go="home" class="on"><svg class="ic"><use href="#i-home"/></svg><span>मुख्य</span></button><button data-go="puja"><svg class="ic"><use href="#i-list"/></svg><span>पूजा यादी</span></button><button data-go="muh" class="mid"><svg class="ic"><use href="#i-clock"/></svg><span>मुहूर्त</span></button><button data-go="gun"><svg class="ic"><use href="#i-ring"/></svg><span>गुण मिलन</span></button><button data-go="bill"><svg class="ic"><use href="#i-bill"/></svg><span>बिल बुक</span></button></div></nav>
+<dialog id="dr"><button type="button" data-go="home">मुख्य पृष्ठ</button><button type="button" data-go="blank">कोरी वही</button><button type="button" data-go="muh">मुहूर्त</button><button type="button" data-go="gun">गुण मिलन</button><button type="button" data-go="panch">पंचांग</button><button type="button" data-go="kund">जन्मकुंडली</button><button type="button" data-go="auto">ऑटोमॅटिक गुण मिलन</button><button type="button" data-go="puja">पूजा सामान यादी</button><button type="button" data-go="bill">बिल बुक</button></dialog>
+<div id="bk" hidden>बाहेर पडण्यासाठी पुन्हा बॅक दाबा</div>
+<nav class="nav"><div><button data-go="home" class="on"><svg class="ic"><use href="#i-home"/></svg><span>मुख्य</span></button><button data-go="panch"><svg class="ic"><use href="#i-cal"/></svg><span>पंचांग</span></button><button data-go="muh" class="mid"><svg class="ic"><use href="#i-clock"/></svg><span>मुहूर्त</span></button><button data-go="auto"><svg class="ic"><use href="#i-spark"/></svg><span>ऑटो मिलन</span></button><button data-go="kund"><svg class="ic"><use href="#i-kundli"/></svg><span>कुंडली</span></button></div></nav>
 <script src="astronomy.browser.min.js"></script>
 <script src="astro.js"></script>
 <script src="guna.js"></script>
@@ -302,7 +313,7 @@ function blocks(){const z=+$('#sz').value;
    {t:[['लग्न रास',AS.names.rashi[K.lagna.rashi]],['जन्म रास',K.janmaRashi],['जन्म नक्षत्र',K.janmaNak+' - चरण '+dv(K.moon.pada)]].map(([l,v])=>({c:[{s:l,i:0},{s:v,i:0}]})),c:[.42,.58],z:z-8},{g:8},{t:AV(K),c:[.42,.58],z:z-12,pd:4},{g:4},{s:'अयनांश: लाहिरी '+dg(K.ayanamsa),z:18,b:1,n:1});return b}
  if(cur=='auto'){const b=[{t:[{inv:1,c:[{s:'गुण मिलन',a:'c',z:z-2,i:0}]}],c:[1]}];if(!AC)return b;
   const {G,B,r}=AC,hc=(s,a)=>({s,a,z:z-14,i:0}),pf=p=>dv(p%1?p.toFixed(1):p),NK=AS.names.nak,c3=(l,x,y)=>({c:[{s:l,i:0},{s:x,i:0},{s:y,i:0}]});
-  b.push({g:8},{t:[{th:1,c:[hc(''),hc('वर'),hc('वधू')]},c3('नाव',G.name||'-',B.name||'-'),c3('रास',G.janmaRashi,B.janmaRashi),c3('नक्षत्र',NK[G.moon.nak]+'-'+dv(G.moon.pada),NK[B.moon.nak]+'-'+dv(B.moon.pada))],c:[.22,.39,.39],z:z-12,pd:4},{g:8},
+  b.push({g:8},{t:[{th:1,c:[hc(''),hc('वर'),hc('वधू')]},c3('नाव',G.name||'-',B.name||'-'),c3('रास',G.janmaRashi,B.janmaRashi),c3('नक्षत्र',NK[G.moon.nak]+'-'+dv(G.moon.pada),NK[B.moon.nak]+'-'+dv(B.moon.pada))],c:[.22,.39,.39],z:z-12,pd:4},{g:8},{t:[{inv:1,c:[{s:'गुण जुळाले',a:'c',z:z,i:0}]},{c:[{s:pf(r.total)+' / ३६',a:'c',z:z+26,i:0}]}],c:[1]},{g:8},
    {t:[{th:1,c:[hc('गुण'),hc('वर'),hc('वधू'),hc('अंक','r')]},...r.rows.map(x=>({c:[{s:x.k,i:0},{s:x.g,i:0},{s:x.b,i:0},{s:pf(x.p)+'/'+dv(x.max),a:'r',i:0}]})),{inv:1,c:[{s:'एकूण',i:0},{s:'',i:0},{s:'',i:0},{s:pf(r.total)+'/३६',a:'r',i:0}]}],c:[.19,.27,.27,.27],z:z-14,pd:4});
   const ph=$('#aph')&&$('#aph').value;if(ph)b.push({g:8},{t:[{c:[{s:'फल',i:0},{s:ph,i:0}]}],c:[.3,.7],z:z-8});
   if(r.dosha.length)b.push({g:8},{t:[{th:1,c:[hc('क्र.','c'),hc('दोष')]},...r.dosha.map((d,i)=>({c:[{s:dv(i+1),a:'c',i:0},{s:d,i:0}]}))],c:[.16,.84],z:z-10});
@@ -321,16 +332,17 @@ function blocks(){const z=+$('#sz').value;
  if(inf.length)b.push({g:10},{t:[{th:1,c:[hc('तपशील'),hc('माहिती')]},...inf.map(([l,v])=>({c:[{s:l,i:0},{s:v,i:it}]}))],c:[.42,.58],z:z-6});
  return b}
 const HH=268,FH=44;
+const BW={bg:'#fff',ink:'#000',m:'#000',g:'#000',b:'#000',on:'#fff',th:'#fff'},COL={bg:'#FFF8E1',ink:'#2b1b1b',m:'#7A0E1E',g:'#D4AF37',b:'#1E3A8A',on:'#FFF8E1',th:'#f6e3ad'};let CL=BW;
 function fit(x,s,y,z,w,wt,cx){let f;do{f=`${wt||800} ${z--}px Mukta,"Noto Sans Devanagari",sans-serif`;x.font=f}while(x.measureText(s).width>w&&z>8);x.fillText(s,cx||W/2,y)}
-function div(x,y){x.fillStyle=x.strokeStyle='#000';x.lineWidth=3;x.beginPath();x.moveTo(30,y);x.lineTo(166,y);x.moveTo(218,y);x.lineTo(354,y);x.stroke();x.beginPath();x.moveTo(192,y-7);x.lineTo(199,y);x.lineTo(192,y+7);x.lineTo(185,y);x.fill()}
-function head(x){x.fillStyle=x.strokeStyle='#000';x.textAlign='center';x.textBaseline='middle';
+function div(x,y){x.fillStyle=x.strokeStyle=CL.g;x.lineWidth=3;x.beginPath();x.moveTo(30,y);x.lineTo(166,y);x.moveTo(218,y);x.lineTo(354,y);x.stroke();x.beginPath();x.moveTo(192,y-7);x.lineTo(199,y);x.lineTo(192,y+7);x.lineTo(185,y);x.fill()}
+function head(x){x.fillStyle=x.strokeStyle=CL.m;x.textAlign='center';x.textBaseline='middle';
  x.lineWidth=3;x.strokeRect(28,28,58,58);x.lineWidth=2;x.beginPath();x.moveTo(28,28);x.lineTo(86,86);x.moveTo(86,28);x.lineTo(28,86);x.moveTo(57,28);x.lineTo(86,57);x.lineTo(57,86);x.lineTo(28,57);x.closePath();x.stroke();
- x.beginPath();x.roundRect(96,28,262,58,10);x.fill();x.fillStyle='#fff';fit(x,'सिद्धांत ज्योतिषालय',58,34,232,800,227);x.fillStyle='#000';
+ x.beginPath();x.roundRect(96,28,262,58,10);x.fill();x.fillStyle=CL.on;fit(x,'सिद्धांत ज्योतिषालय',58,34,232,800,227);x.fillStyle=CL.b;
  fit(x,'मुहूर्त, जन्मकुंडली, राशीरत्ने, सिद्धयंत्रे मिळतील.',108,18,334,700);fit(x,'वास्तुशास्त्र मार्गदर्शन, सर्व विधी, विधान केले जातील.',130,18,334,700);
  fit(x,'विधानाचार्य पं.श्री.अक्षय भूपाल उपाध्ये',160,26,334);fit(x,'मो. +९१ ८२०८९०८८८९',192,30,334);
  x.lineWidth=2;x.beginPath();x.roundRect(30,214,112,28,6);x.stroke();x.font='800 17px Mukta,sans-serif';x.fillText('WhatsApp',86,229);x.textAlign='left';let zz=28;do{x.font=fnt(zz--,0)}while(x.measureText('+९१ ९०९६६९६३९३').width>200&&zz>12);x.fillText('+९१ ९०९६६९६३९३',152,229);x.textAlign='center';div(x,258)}
 const has=()=>cur=='blank'?!!$('#tx').value.trim():cur=='gun'?$$('#gun input').some(e=>e.checked||(e.type!='checkbox'&&e.type!='radio'&&e.value.trim())):cur=='muh'?!!document.querySelector('[name=k]:checked'):cur=='puja'?G.some(g=>g.h||g.items.length>0)||parseFloat($('#dk').value)>0:cur=='bill'?BL.length>0:cur=='panch'?!!PC:cur=='auto'?!!AC:cur=='kund'?!!KC:false,chk=()=>$$('#pr,#sv,#sh').forEach(b=>b.disabled=!has());
-async function draw(cv=$('#cv'),sc=1){chk();await ready;const x=cv.getContext('2d'),L=[];
+async function draw(cv=$('#cv'),sc=1,col=false){chk();await ready;CL=col?COL:BW;const x=cv.getContext('2d'),L=[];
  const bo=$('#bo').checked,it=$('#it').checked,bl=blocks();bl.push({g:14});if(cur!='puja'&&cur!='bill')bl.push({s:'शुभम् भवतु',z:36,b:1,a:'c'});
  for(const b of bl){if(b.i){L.push({i:b.i,h:b.i.height+12});continue}if(b.g){L.push({h:b.g});continue}
   if(b.ch){L.push({ch:b.ch,h:CW+14});continue}
@@ -342,24 +354,32 @@ async function draw(cv=$('#cv'),sc=1){chk();await ready;const x=cv.getContext('2
    const R=b.t.map(r=>{let m=0;const C=r.c.map((c,j)=>{const z=c.z||b.z;cx.font=fnt(z,c.i);const lh=Math.round(z*1.35),ls=wrap(String(c.s),cw[j]-2*pd);m=Math.max(m,ls.length*lh);return{...c,f:cx.font,ls,lh,w:cw[j]}});th+=m+2*pd;return{C,h:m+2*pd,th:r.th,inv:r.inv,pd}});L.push({T:R,h:th});continue}
   const f=fnt(b.z||30,it&&!b.n,b.b||bo?800:600);cx.font=f;const lh=Math.round((b.z||30)*1.4);for(const l of wrap(b.s))L.push({s:l,f,a:b.a,h:lh})}
  const ch=L.reduce((a,l)=>a+l.h,0)+30,H=HH+ch+FH;cv.width=W*sc;cv.height=H*sc;x.scale(sc,sc);x.imageSmoothingEnabled=false;
- x.fillStyle='#fff';x.fillRect(0,0,W,H);head(x);div(x,H-FH+12);
- x.strokeStyle='#000';x.lineWidth=4;x.strokeRect(8,8,W-16,H-16);x.lineWidth=2;x.strokeRect(15,15,W-30,H-30);
- let y=HH+10;x.fillStyle='#000';x.textBaseline='middle';
- for(const l of L){if(l.i)x.drawImage(l.i,(W-l.i.width)/2,y);else if(l.T){let ty=y;x.strokeStyle='#000';
-  for(const r of l.T){let px=PAD;for(const c of r.C){if(r.inv)x.fillRect(px,ty,c.w,r.h);x.fillStyle=r.inv?'#fff':'#000';x.font=c.f;x.textAlign=c.a=='c'?'center':c.a=='r'?'right':'left';c.ls.forEach((s,k)=>x.fillText(s,c.a=='c'?px+c.w/2:c.a=='r'?px+c.w-r.pd:px+r.pd,ty+r.pd+k*c.lh+c.lh/2));x.fillStyle='#000';x.lineWidth=2;x.strokeRect(px,ty,c.w,r.h);px+=c.w}
+ x.fillStyle=CL.bg;x.fillRect(0,0,W,H);head(x);div(x,H-FH+12);
+ x.strokeStyle=CL.m;x.lineWidth=4;x.strokeRect(8,8,W-16,H-16);x.strokeStyle=CL.g;x.lineWidth=2;x.strokeRect(15,15,W-30,H-30);
+ let y=HH+10;x.fillStyle=CL.ink;x.textBaseline='middle';
+ for(const l of L){if(l.i)x.drawImage(l.i,(W-l.i.width)/2,y);else if(l.T){let ty=y;x.strokeStyle=CL.g;
+  for(const r of l.T){let px=PAD;for(const c of r.C){if(r.inv||r.th){x.fillStyle=r.inv?CL.m:CL.th;x.fillRect(px,ty,c.w,r.h)}x.fillStyle=r.inv?CL.on:r.th?CL.m:CL.ink;x.font=c.f;x.textAlign=c.a=='c'?'center':c.a=='r'?'right':'left';c.ls.forEach((s,k)=>x.fillText(s,c.a=='c'?px+c.w/2:c.a=='r'?px+c.w-r.pd:px+r.pd,ty+r.pd+k*c.lh+c.lh/2));x.fillStyle=CL.ink;x.lineWidth=2;x.strokeRect(px,ty,c.w,r.h);px+=c.w}
    if(r.th){x.lineWidth=5;x.beginPath();x.moveTo(PAD,ty+r.h);x.lineTo(PAD+CW,ty+r.h);x.stroke()}ty+=r.h}
   x.lineWidth=4;x.strokeRect(PAD,y,CW,l.h)}
-  else if(l.bar){x.fillStyle='#000';x.beginPath();x.roundRect(PAD,y+10,CW,l.h-16,8);x.fill();x.fillStyle='#fff';x.textAlign='center';fit(x,l.bar,y+l.h/2+3,l.z,CW-20);x.fillStyle='#000'}
+  else if(l.bar){x.fillStyle=CL.m;x.beginPath();x.roundRect(PAD,y+10,CW,l.h-16,8);x.fill();x.fillStyle=CL.on;x.textAlign='center';fit(x,l.bar,y+l.h/2+3,l.z,CW-20);x.fillStyle=CL.ink}
   else if(l.dvd)div(x,y+l.h/2);
   else if(l.ch)drawChart(x,PAD,y+7,CW,l.ch);
-  else if(l.sep){x.fillStyle='#000';x.fillRect(PAD,y+6,CW,4)}
-  else if(l.li){x.fillStyle=x.strokeStyle='#000';x.font=l.f;x.textAlign='left';const s=Math.round(l.z*.62),ty=y+8;x.lineWidth=3;x.strokeRect(PAD+3,ty+l.lh/2-s/2,s,s);l.nl.forEach((u,k)=>x.fillText(u,PAD+l.bw,ty+(k+.5)*l.lh));
+  else if(l.sep){x.fillStyle=CL.g;x.fillRect(PAD,y+6,CW,4)}
+  else if(l.li){x.fillStyle=x.strokeStyle=CL.ink;x.font=l.f;x.textAlign='left';const s=Math.round(l.z*.62),ty=y+8;x.lineWidth=3;x.strokeRect(PAD+3,ty+l.lh/2-s/2,s,s);l.nl.forEach((u,k)=>x.fillText(u,PAD+l.bw,ty+(k+.5)*l.lh));
    if(l.li.q){x.textAlign='right';x.fillText(l.li.q,PAD+CW-2,ty+(l.m?l.nl.length+.5:.5)*l.lh)}
    x.setLineDash([7,5]);x.lineWidth=2;x.beginPath();x.moveTo(PAD,y+l.h-3);x.lineTo(PAD+CW,y+l.h-3);x.stroke();x.setLineDash([])}
-  else if(l.s){x.font=l.f;x.textAlign=l.a=='c'?'center':l.a=='r'?'right':'left';x.fillText(l.s,l.a=='c'?W/2:l.a=='r'?PAD+CW:PAD,y+l.h/2)}y+=l.h}}
+  else if(l.s){x.fillStyle=l.a=='c'?CL.m:CL.ink;x.font=l.f;x.textAlign=l.a=='c'?'center':l.a=='r'?'right':'left';x.fillText(l.s,l.a=='c'?W/2:l.a=='r'?PAD+CW:PAD,y+l.h/2)}y+=l.h}CL=BW}
 const upd=()=>{clearTimeout(tm);tm=setTimeout(draw,200)};
 function go(id){cur=id;$$('section').forEach(s=>s.hidden=s.id!=id);$$('.nav button').forEach(b=>b.classList.toggle('on',b.dataset.go==id));$('#ttl').textContent=T[id];$('#out').hidden=id=='home';if(id!='home')$('#'+id).after($('#out'));if(id=='auto')rAuto();scrollTo(0,0);draw()}
-$$('[data-go]').forEach(b=>b.onclick=()=>go(b.dataset.go));
+$$('[data-go]').forEach(b=>b.onclick=()=>{$('#dr').close();go(b.dataset.go)});
+$('#mb').onclick=()=>$('#dr').showModal();
+$('#dr').onclick=e=>{if(e.target.id=='dr')e.target.close()};
+/* बॅक बटन: विभागातून मुख्य पृष्ठ; मुख्य पृष्ठावर दोनदा दाबल्यावर बाहेर */
+let bkT;
+const arm=()=>{if(!history.state||!history.state.sn){clearTimeout(bkT);$('#bk').hidden=true;history.pushState({sn:1},'')}};
+addEventListener('click',arm,true);
+addEventListener('popstate',()=>{if(history.state&&history.state.sn)return;const d=$('dialog[open]');
+ if(d){d.close();arm()}else if(cur!='home'){go('home');arm()}else{$('#bk').hidden=false;bkT=setTimeout(arm,2000)}});
 document.addEventListener('input',upd);
 $('#cats').addEventListener('change',()=>{$$('.nx').forEach(e=>e.hidden=false);build();upd()});
 $('#txf').onchange=async e=>{const f=e.target.files[0];if(f){$('#tx').value=await f.text();upd()}};
@@ -389,7 +409,7 @@ async function doPrint(){const b=$('#pr');b.disabled=true;try{if(!ch)await conn(
 $('#pr').onclick=doPrint;$('#bt').onclick=$('#pj').onclick=()=>conn().catch(e=>st('त्रुटी: '+e.message));$('#pd').onclick=()=>PD&&PD.gatt.connected&&PD.gatt.disconnect();
 if(!navigator.bluetooth)$('#pe').textContent='हा ब्राउझर ब्लूटूथ समर्थन देत नाही. Android वर Chrome किंवा PC वर Chrome / Edge वापरा.';
 /* ---- save / share as image ---- */
-async function exp(){const c=document.createElement('canvas');await draw(c,3);return new Promise(r=>c.toBlob(r,'image/png'))}
+async function exp(){const c=document.createElement('canvas');await draw(c,3,$('[name=pc]:checked').value=='1');return new Promise(r=>c.toBlob(r,'image/png'))}
 const fn=()=>'siddhant-notepad-'+Date.now()+'.png';
 $('#sv').onclick=async()=>{const a=document.createElement('a');a.href=URL.createObjectURL(await exp());a.download=fn();a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000);st('इमेज सेव्ह केली')};
 $('#sh').onclick=async()=>{const f=new File([await exp()],fn(),{type:'image/png'});if(navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f],title:'सिद्धांत ज्योतिषालय'});st('शेअर केले')}catch(e){if(e.name!='AbortError')st('शेअर करता आले नाही')}}else st('हा ब्राउझर इमेज शेअर करत नाही; "इमेज सेव्ह" वापरा')};
@@ -457,15 +477,24 @@ function calcP(){
  $('#pres').innerHTML='<div class="q"><h3>'+esc(fd(ds))+'</h3><p class="nt" style="margin:0">शके '+dv(r.shaka)+', '+esc(r.samv)+' संवत्सर. ठिकाण: '+esc(PP)+'</p><table class="tb">'+PR.map(([l,v])=>`<tr><th>${l}</th><td>${esc(v).replace(/\n/g,'<br>')}</td></tr>`).join('')+'</table><p class="nt" style="margin:10px 0 0">तिथी, नक्षत्र, योग, करण सूर्योदयाच्या वेळची आहेत; समाप्तीच्या वेळा छापील पंचांगाशी १-२ मिनिटे वेगळ्या असू शकतात.</p></div>'}
 const shiftD=n=>{const [y,m,d]=$('#pgd').value.split('-').map(Number),x=new Date(Date.UTC(y,m-1,d+n));$('#pgd').value=x.toISOString().slice(0,10);calcP();upd()};
 /* ----- कुंडली चित्र (उत्तर भारतीय चौकट) ----- */
-function drawChart(x,ox,oy,S,K){x.save();x.translate(ox,oy);x.strokeStyle=x.fillStyle='#000';x.lineWidth=Math.max(2,S/110);
+function drawChart(x,ox,oy,S,K){x.save();x.translate(ox,oy);x.strokeStyle=CL.g;x.fillStyle=CL.ink;x.lineWidth=Math.max(2,S/110);
  const q=S/4,h=S/2,Q=3*S/4,u=S/12;x.strokeRect(0,0,S,S);x.beginPath();x.moveTo(0,0);x.lineTo(S,S);x.moveTo(S,0);x.lineTo(0,S);x.moveTo(h,0);x.lineTo(S,h);x.lineTo(h,S);x.lineTo(0,h);x.closePath();x.stroke();
  const c=[0,[h,q],[q,u],[u,q],[q,h],[u,Q],[q,11*u],[h,Q],[Q,11*u],[11*u,Q],[Q,h],[11*u,q],[Q,u]],by={};
  K.planets.forEach(p=>(by[p.house]=by[p.house]||[]).push(p.ab+(p.retro&&p.ab!='रा'&&p.ab!='के'?'(व)':'')));
  x.textAlign='center';x.textBaseline='middle';
  for(let k=1;k<=12;k++){const dm=[1,4,7,10].includes(k),pl=by[k]||[],ln=[];for(let i=0;i<pl.length;i+=dm?3:2)ln.push(pl.slice(i,i+(dm?3:2)).join(' '));
   const fs=S*(ln.length>2?.052:.064),lh=fs*1.25,n=ln.length+1,y0=c[k][1]-(n-1)*lh/2;
-  x.font=fnt(S*.048,0,600);x.fillText(dv((K.lagna.rashi+k-1)%12+1),c[k][0],y0);x.font=fnt(fs,0);ln.forEach((s,i)=>x.fillText(s,c[k][0],y0+(i+1)*lh))}
+  x.fillStyle=CL.b;x.font=fnt(S*.048,0,600);x.fillText(dv((K.lagna.rashi+k-1)%12+1),c[k][0],y0);x.fillStyle=CL.m;x.font=fnt(fs,0);ln.forEach((s,i)=>x.fillText(s,c[k][0],y0+(i+1)*lh))}
  x.restore()}
+/* ----- मंगळ दोष: भाव १,४,७,८,१२; निर्णय लग्नावरून ----- */
+let MR=0;
+const MH=['20312211','002011','001102','02112213','021304','041324','24132233','243344','443342','42332231','423140','403120'],MD=[1,4,7,8,12];
+function showM(){const K=KC,ref=[['लग्न',K.lagna],['चंद्र',K.moon],['शुक्र',K.planets[5]]],mars=K.planets[2],hs=ref.map(r=>(mars.rashi-r[1].rashi+12)%12+1),bad=h=>MD.includes(h);
+ const x=$('#kcv').getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,640,640);
+ MD.forEach(h=>{const k=(ref[MR][1].rashi+h-1-K.lagna.rashi+12)%12+1,p=[...MH[k-1]].map(n=>12+n*154);x.beginPath();x.moveTo(p[0],p[1]);for(let i=2;i<p.length;i+=2)x.lineTo(p[i],p[i+1]);x.closePath();x.fillStyle=k==mars.house?'#f3a9a0':'#fbe6c8';x.fill()});
+ drawChart(x,12,12,616,K);
+ $('#mng').innerHTML=`<div class="mv ${bad(hs[0])?'y':'n'}">मंगळ दोष ${bad(hs[0])?'आहे':'नाही'}</div><div class="row">${ref.map((r,i)=>`<button type="button" class="mt${bad(hs[i])?' y':''}${i==MR?' on':''}" data-m="${i}">${r[0]} ${bad(hs[i])?'✓':'✗'}</button>`).join('')}</div><p class="nt">${ref[MR][0]} पासून: मंगळ भाव ${dv(hs[MR])} मध्ये. मंगळ भाव १, ४, ७, ८ किंवा १२ मध्ये असल्यास दोष. निर्णय लग्नावरून; चंद्र आणि शुक्र तीव्रता दाखवतात.</p>`}
+$('#mng').onclick=e=>{const b=e.target.closest('[data-m]');if(b){MR=+b.dataset.m;showM()}};
 /* ----- कुंडली ----- */
 const kList=()=>LST.get('sn_kundli',[]);
 function calcK(){
@@ -473,13 +502,13 @@ function calcK(){
  const ds=$('#kd').value,ts=$('#kt').value,la=parseFloat($('#kla').value),lo=parseFloat($('#klo').value),tz=Math.round(parseFloat($('#ktz').value)*60);
  if(!ds||!ts||!isFinite(la)||!isFinite(lo)||!isFinite(tz)){$('#kmsg').textContent='जन्म तारीख, जन्म वेळ आणि गाव भरा.';return}
  $('#kmsg').textContent='';KC=AS.kundli(ds,ts,la,lo,tz);KC.name=$('#kn').value.trim();KC.place=selText('#kp');
- const K=KC,cx2=$('#kcv').getContext('2d');cx2.fillStyle='#fff';cx2.fillRect(0,0,640,640);drawChart(cx2,12,12,616,K);
+ const K=KC;MR=0;showM();
  const dg=d=>dv(Math.floor(d)+'°'+String(Math.floor(d%1*60)).padStart(2,'0')+"'");
  $('#kinfo').innerHTML='<table class="tb"><thead><tr><th>ग्रह</th><th>राशी</th><th>अंश</th><th>नक्षत्र</th></tr></thead><tbody>'+[K.lagna,...K.planets].map(p=>`<tr><td>${p.name}${p.retro&&p.ab!='रा'&&p.ab!='के'?' (व)':''}</td><td>${AS.names.rashi[p.rashi]}</td><td>${dg(p.deg)}</td><td>${AS.names.nak[p.nak]}-${dv(p.pada)}</td></tr>`).join('')+`</tbody></table><p class="nt" style="margin:10px 0 0">लग्न रास: <b>${AS.names.rashi[K.lagna.rashi]}</b>, जन्म रास: <b>${K.janmaRashi}</b>, जन्म नक्षत्र: <b>${K.janmaNak}</b> (चरण ${dv(K.moon.pada)}). अयनांश: लाहिरी ${dg(K.ayanamsa)}. राहू-केतू सरासरी (mean) नोड.</p><table class="tb">${AV(K).map(r=>`<tr><th>${r.c[0].s}</th><td>${esc(r.c[1].s)}</td></tr>`).join('')}</table>`;
  $('#kr').hidden=false;upd()}
-function rKS(){const L=kList();$('#ksv').innerHTML=L.length?L.map(k=>`<div class="ti"><span><b>${esc(k.name||'(नाव नाही)')}</b><br><small>${esc(fd(k.date))}, ${esc(ft(k.time))}<br>${esc(k.place)}</small></span><button class="b2" data-o="${k.id}" type="button" style="flex:none;padding:8px 14px">उघडा</button><button class="rm" data-d="${k.id}" type="button" aria-label="काढा">${X}</button></div>`).join(''):'<p class="nt" style="margin:0">अजून कोणतीही कुंडली साठवलेली नाही.</p>'}
-function openK(k){KID=k.id;$('#kn').value=k.name||'';$('#kd').value=k.date;$('#kt').value=k.time;$('#kla').value=k.lat;$('#klo').value=k.lon;$('#ktz').value=k.tz/60;plSel('#kp','#kla','#klo');calcK();scrollTo(0,0)}
-function saveK(){if(!KC)return;const id=KID||Date.now(),rec={id,name:KC.name,date:KC.date,time:KC.time,place:KC.place,lat:KC.lat,lon:KC.lon,tz:KC.tz},L=kList(),i=L.findIndex(x=>x.id==id);i<0?L.unshift(rec):L[i]=rec;KID=id;
+function rKS(){const L=kList(),it=k=>`<div class="ti"><span><b>${esc(k.name||'(नाव नाही)')}</b><br><small>${esc(fd(k.date))}, ${esc(ft(k.time))}<br>${esc(k.place)}</small></span><button class="b2" data-o="${k.id}" type="button" style="flex:none;padding:8px 14px">उघडा</button><button class="rm" data-d="${k.id}" type="button" aria-label="काढा">${X}</button></div>`;$('#ksv').innerHTML=L.length?[['v','वर'],['w','वधू'],['','वर/वधू निवडलेले नाही']].map(([g,h])=>{const a=L.filter(k=>(k.g||'')==g);return a.length?`<h3 style="margin:12px 0 0">${h}</h3>`+a.map(it).join(''):''}).join(''):'<p class="nt" style="margin:0">अजून कोणतीही कुंडली साठवलेली नाही.</p>'}
+function openK(k){$('#kdl').close();$$('[name=kg]').forEach(r=>r.checked=r.value==k.g);KID=k.id;$('#kn').value=k.name||'';$('#kd').value=k.date;$('#kt').value=k.time;$('#kla').value=k.lat;$('#klo').value=k.lon;$('#ktz').value=k.tz/60;plSel('#kp','#kla','#klo');calcK();scrollTo(0,0)}
+function saveK(){if(!KC)return;const gn=$('[name=kg]:checked');if(!gn){$('#kmsg').textContent='आधी वर की वधू ते निवडा.';alert('आधी वर की वधू ते निवडा.');return}const id=KID||Date.now(),rec={id,g:gn.value,name:KC.name,date:KC.date,time:KC.time,place:KC.place,lat:KC.lat,lon:KC.lon,tz:KC.tz},L=kList(),i=L.findIndex(x=>x.id==id);i<0?L.unshift(rec):L[i]=rec;KID=id;
  if(!LST.set('sn_kundli',L)){$('#kmsg').textContent='साठवता आले नाही (ब्राउझरमध्ये जागा नाही किंवा खाजगी मोड).';return}
  try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
  $('#kmsg').textContent='कुंडली साठवली: '+(KC.name||'(नाव नाही)');rKS()}
@@ -491,7 +520,8 @@ if(AS){fillPl('#pgp');fillPl('#kp');plPick('#pgp','#pgla','#pglo');plPick('#kp',
  ['#kla','#klo'].forEach(i=>$(i).addEventListener('input',()=>plSel('#kp','#kla','#klo')));
  $('#pgd').addEventListener('input',()=>{calcP();upd()});
  $('#pgm').onclick=()=>shiftD(-1);$('#pgn').onclick=()=>shiftD(1);$('#pgt').onclick=()=>{$('#pgd').value=todayS();calcP();upd()};
- $('#kgo').onclick=()=>{KID=null;calcK()};$('#ksave').onclick=saveK;
+ $('#kop').onclick=()=>{rKS();$('#kdl').showModal()};
+  $('#kgo').onclick=()=>{KID=null;$$('[name=kg]').forEach(r=>r.checked=false);calcK()};$('#ksave').onclick=saveK;
  $('#ksv').onclick=e=>{const o=e.target.closest('[data-o]'),d=e.target.closest('[data-d]');
   if(o){const k=kList().find(x=>x.id==o.dataset.o);if(k)openK(k)}
   else if(d&&confirm('ही कुंडली काढायची का?')){LST.set('sn_kundli',kList().filter(x=>x.id!=d.dataset.d));rKS()}};
@@ -504,10 +534,10 @@ function AV(K){const a=GM.avak(K),d=GM.dashaBhogya(K);return [['नामाक�
 const PHALA=['सामान्य','मध्यम','उत्तम','अतिउत्तम'],phSug=t=>t>=33?3:t>=25?2:t>=18?1:0,pf2=p=>dv(p%1?p.toFixed(1):p);
 function rAuto(){
  if(!AS||!window.GM){$('#ares').innerHTML='<div class="q">astro.js / guna.js फाईल सापडली नाही. रिपॉझिटरीत त्या जोडल्या आहेत का ते तपासा.</div>';return}
- const L=kList(),opt='<option value="">निवडा</option>'+L.map(k=>`<option value="${k.id}">${esc(k.name||'(नाव नाही)')} - ${esc(fd(k.date).split(', ')[1])}</option>`).join(''),pg=$('#ag').value,pb=$('#ab').value;
- $('#ag').innerHTML=opt;$('#ab').innerHTML=opt;$('#ag').value=pg;$('#ab').value=pb;
+ const L=kList(),of=g=>L.filter(k=>!k.g||k.g==g),opt=g=>'<option value="">निवडा</option>'+of(g).map(k=>`<option value="${k.id}">${esc(k.name||'(नाव नाही)')} - ${esc(fd(k.date).split(', ')[1])}${k.g?'':' (वर/वधू निवडलेले नाही)'}</option>`).join(''),pg=$('#ag').value,pb=$('#ab').value;
+ $('#ag').innerHTML=opt('v');$('#ab').innerHTML=opt('w');$('#ag').value=of('v').some(k=>k.id==pg)?pg:'';$('#ab').value=of('w').some(k=>k.id==pb)?pb:'';
  $('#atm').value=LST.get('sn_tara','a');
- $('#amsg').textContent=L.length<2?'गुण मिलनासाठी किमान दोन कुंडल्या साठवलेल्या हव्यात. आधी "जन्मकुंडली" विभागात वर आणि वधूची कुंडली सेव्ह करा.':'';
+ $('#amsg').textContent=!of('v').length||!of('w').length||L.length<2?'गुण मिलनासाठी वर आणि वधू दोघांची कुंडली साठवलेली हवी. आधी "जन्मकुंडली" विभागात वर आणि वधूची कुंडली सेव्ह करा.':'';
  calcA()}
 function calcA(){
  const L=kList(),g=L.find(k=>k.id==$('#ag').value),b=L.find(k=>k.id==$('#ab').value);
